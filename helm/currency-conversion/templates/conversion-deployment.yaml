@@ -1,0 +1,56 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: currency-conversion-service
+  labels:
+    app: currency-conversion-service
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: currency-conversion-service
+  template:
+    metadata:
+      labels:
+        app: currency-conversion-service
+    spec:
+      initContainers:
+      - name: wait-for-eureka
+        image: busybox:1.28
+        command: ['sh', '-c', 'until nc -z eureka-server:8761; do echo waiting for eureka; sleep 2; done;']
+      - name: wait-for-forex
+        image: busybox:1.28
+        command: ['sh', '-c', 'until nc -z forex-service:8000; do echo waiting for forex-service; sleep 2; done;']
+      containers:
+      - name: currency-conversion-service
+        image: "{{ .Values.conversion.image.repository }}:{{ .Values.conversion.image.tag }}"
+        imagePullPolicy: {{ .Values.conversion.image.pullPolicy }}
+        ports:
+        - containerPort: 8100
+        env:
+        - name: SPRING_PROFILES_ACTIVE
+          value: "docker"
+        - name: EUREKA_CLIENT_SERVICEURL_DEFAULTZONE
+          value: {{ .Values.global.eurekaUrl }}
+        livenessProbe:
+          httpGet:
+            path: /actuator/health
+            port: 8100
+          initialDelaySeconds: 60
+        readinessProbe:
+          httpGet:
+            path: /actuator/health
+            port: 8100
+          initialDelaySeconds: 30
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: currency-conversion-service
+spec:
+  type: ClusterIP
+  selector:
+    app: currency-conversion-service
+  ports:
+  - port: {{ .Values.conversion.service.port }}
+    targetPort: 8100

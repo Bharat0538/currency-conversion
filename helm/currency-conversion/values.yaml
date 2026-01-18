@@ -1,0 +1,38 @@
+# Default values for currency-conversion (Local Dev).
+
+global:
+  eurekaUrl: "http://eureka-server:8761/eureka/"
+
+eureka:
+  image:
+    repository: currency-conversion-eureka-server
+    tag: "1.0"
+    pullPolicy: Never
+  service:
+    type: LoadBalancer
+    port: 8761
+
+forex:
+  image:
+    repository: currency-conversion-forex-service
+    tag: "1.0"
+    pullPolicy: Never
+  service:
+    port: 8000
+
+conversion:
+  image:
+    repository: currency-conversion-currency-conversion-service
+    tag: "1.0"
+    pullPolicy: Never
+  service:
+    port: 8100
+
+gateway:
+  image:
+    repository: currency-conversion-api-gateway
+    tag: "1.0"
+    pullPolicy: Never
+  service:
+    type: LoadBalancer
+    port: 8765

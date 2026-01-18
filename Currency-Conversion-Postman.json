@@ -1,0 +1,446 @@
+{
+  "info": {
+    "_postman_id": "currency-conversion-system",
+    "name": "Currency Conversion System",
+    "description": "API collection for Currency Conversion Microservices",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Eureka Server",
+      "item": [
+        {
+          "name": "Get All Registered Apps",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8761/eureka/apps",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8761",
+              "path": [
+                "eureka",
+                "apps"
+              ]
+            },
+            "description": "Retrieve all registered applications in Eureka"
+          },
+          "response": []
+        },
+        {
+          "name": "Get Specific App",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8761/eureka/apps/FOREX-SERVICE",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8761",
+              "path": [
+                "eureka",
+                "apps",
+                "FOREX-SERVICE"
+              ]
+            },
+            "description": "Retrieve specific application details"
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Forex Service (Direct)",
+      "item": [
+        {
+          "name": "Get Exchange Rate USD to INR",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8000/exchange-rate/from/USD/to/INR",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8000",
+              "path": [
+                "exchange-rate",
+                "from",
+                "USD",
+                "to",
+                "INR"
+              ]
+            },
+            "description": "Get exchange rate from USD to INR (Direct Forex Service)"
+          },
+          "response": []
+        },
+        {
+          "name": "Get Exchange Rate EUR to GBP",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8000/exchange-rate/from/EUR/to/GBP",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8000",
+              "path": [
+                "exchange-rate",
+                "from",
+                "EUR",
+                "to",
+                "GBP"
+              ]
+            },
+            "description": "Get exchange rate from EUR to GBP (Direct Forex Service)"
+          },
+          "response": []
+        },
+        {
+          "name": "Get Exchange Rate GBP to USD",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8000/exchange-rate/from/GBP/to/USD",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8000",
+              "path": [
+                "exchange-rate",
+                "from",
+                "GBP",
+                "to",
+                "USD"
+              ]
+            },
+            "description": "Get exchange rate from GBP to USD (Direct Forex Service)"
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Currency Conversion Service (Direct)",
+      "item": [
+        {
+          "name": "Convert 100 USD to INR",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8100/convert/from/USD/to/INR/amount/100",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8100",
+              "path": [
+                "convert",
+                "from",
+                "USD",
+                "to",
+                "INR",
+                "amount",
+                "100"
+              ]
+            },
+            "description": "Convert 100 USD to INR (Direct Currency Conversion Service)"
+          },
+          "response": []
+        },
+        {
+          "name": "Convert 50 EUR to GBP",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8100/convert/from/EUR/to/GBP/amount/50",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8100",
+              "path": [
+                "convert",
+                "from",
+                "EUR",
+                "to",
+                "GBP",
+                "amount",
+                "50"
+              ]
+            },
+            "description": "Convert 50 EUR to GBP (Direct Currency Conversion Service)"
+          },
+          "response": []
+        },
+        {
+          "name": "Convert 1000 GBP to USD",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8100/convert/from/GBP/to/USD/amount/1000",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8100",
+              "path": [
+                "convert",
+                "from",
+                "GBP",
+                "to",
+                "USD",
+                "amount",
+                "1000"
+              ]
+            },
+            "description": "Convert 1000 GBP to USD (Direct Currency Conversion Service)"
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "API Gateway",
+      "item": [
+        {
+          "name": "Get Exchange Rate (via Gateway)",
+          "item": [
+            {
+              "name": "USD to INR",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "http://localhost:8765/api/forex/exchange-rate/from/USD/to/INR",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "8765",
+                  "path": [
+                    "api",
+                    "forex",
+                    "exchange-rate",
+                    "from",
+                    "USD",
+                    "to",
+                    "INR"
+                  ]
+                },
+                "description": "Get USD to INR exchange rate via API Gateway"
+              },
+              "response": []
+            },
+            {
+              "name": "EUR to GBP",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "http://localhost:8765/api/forex/exchange-rate/from/EUR/to/GBP",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "8765",
+                  "path": [
+                    "api",
+                    "forex",
+                    "exchange-rate",
+                    "from",
+                    "EUR",
+                    "to",
+                    "GBP"
+                  ]
+                },
+                "description": "Get EUR to GBP exchange rate via API Gateway"
+              },
+              "response": []
+            },
+            {
+              "name": "JPY to USD",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "http://localhost:8765/api/forex/exchange-rate/from/JPY/to/USD",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "8765",
+                  "path": [
+                    "api",
+                    "forex",
+                    "exchange-rate",
+                    "from",
+                    "JPY",
+                    "to",
+                    "USD"
+                  ]
+                },
+                "description": "Get JPY to USD exchange rate via API Gateway"
+              },
+              "response": []
+            }
+          ]
+        },
+        {
+          "name": "Convert Currency (via Gateway)",
+          "item": [
+            {
+              "name": "Convert 100 USD to INR",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "http://localhost:8765/api/convert/convert/from/USD/to/INR/amount/100",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "8765",
+                  "path": [
+                    "api",
+                    "convert",
+                    "convert",
+                    "from",
+                    "USD",
+                    "to",
+                    "INR",
+                    "amount",
+                    "100"
+                  ]
+                },
+                "description": "Convert 100 USD to INR via API Gateway"
+              },
+              "response": []
+            },
+            {
+              "name": "Convert 50 EUR to GBP",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "http://localhost:8765/api/convert/convert/from/EUR/to/GBP/amount/50",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "8765",
+                  "path": [
+                    "api",
+                    "convert",
+                    "convert",
+                    "from",
+                    "EUR",
+                    "to",
+                    "GBP",
+                    "amount",
+                    "50"
+                  ]
+                },
+                "description": "Convert 50 EUR to GBP via API Gateway"
+              },
+              "response": []
+            },
+            {
+              "name": "Convert 1000 JPY to USD",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "http://localhost:8765/api/convert/convert/from/JPY/to/USD/amount/1000",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "8765",
+                  "path": [
+                    "api",
+                    "convert",
+                    "convert",
+                    "from",
+                    "JPY",
+                    "to",
+                    "USD",
+                    "amount",
+                    "1000"
+                  ]
+                },
+                "description": "Convert 1000 JPY to USD via API Gateway"
+              },
+              "response": []
+            },
+            {
+              "name": "Convert 250 USD to EUR",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "http://localhost:8765/api/convert/convert/from/USD/to/EUR/amount/250",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "8765",
+                  "path": [
+                    "api",
+                    "convert",
+                    "convert",
+                    "from",
+                    "USD",
+                    "to",
+                    "EUR",
+                    "amount",
+                    "250"
+                  ]
+                },
+                "description": "Convert 250 USD to EUR via API Gateway"
+              },
+              "response": []
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://localhost:8765",
+      "type": "string"
+    },
+    {
+      "key": "eureka_url",
+      "value": "http://localhost:8761",
+      "type": "string"
+    },
+    {
+      "key": "forex_url",
+      "value": "http://localhost:8000",
+      "type": "string"
+    },
+    {
+      "key": "conversion_url",
+      "value": "http://localhost:8100",
+      "type": "string"
+    }
+  ]
+}
+

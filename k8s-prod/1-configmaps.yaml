@@ -1,0 +1,120 @@
+---
+# Eureka Server ConfigMap
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: eureka-config
+  namespace: currency-conversion
+data:
+  application.yml: |
+    server:
+      port: 8761
+    eureka:
+      client:
+        register-with-eureka: false
+        fetch-registry: false
+        service-url:
+          defaultZone: http://eureka-server:8761/eureka/
+      instance:
+        hostname: eureka-server
+
+---
+# Forex Service ConfigMap
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: forex-config
+  namespace: currency-conversion
+data:
+  application.yml: |
+    server:
+      port: 8000
+    spring:
+      application:
+        name: forex-service
+    eureka:
+      client:
+        service-url:
+          defaultZone: http://eureka-server:8761/eureka/
+      instance:
+        prefer-ip-address: true
+
+---
+# Currency Conversion Service ConfigMap
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: currency-conversion-config
+  namespace: currency-conversion
+data:
+  application.yml: |
+    server:
+      port: 8100
+    spring:
+      application:
+        name: currency-conversion-service
+    eureka:
+      client:
+        service-url:
+          defaultZone: http://eureka-server:8761/eureka/
+      instance:
+        prefer-ip-address: true
+    resilience4j:
+      circuitbreaker:
+        instances:
+          forex:
+            registerHealthIndicator: true
+            slidingWindowSize: 10
+            minimumNumberOfCalls: 5
+            permittedNumberOfCallsInHalfOpenState: 3
+            automaticTransitionFromOpenToHalfOpenEnabled: true
+            waitDurationInOpenState: 5s
+            failureRateThreshold: 50
+
+---
+# API Gateway ConfigMap
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: gateway-config
+  namespace: currency-conversion
+data:
+  application.yml: |
+    server:
+      port: 8765
+    spring:
+      application:
+        name: api-gateway
+      cloud:
+        gateway:
+          globalcors:
+            cors-configurations:
+              '[/**]':
+                allowedOrigins: "http://localhost:3000"
+                allowedMethods:
+                  - GET
+                  - POST
+                  - PUT
+                  - DELETE
+                  - OPTIONS
+                allowedHeaders: "*"
+                allowCredentials: true
+          routes:
+            - id: forex-service
+              uri: lb://forex-service
+              predicates:
+                - Path=/api/forex/**
+              filters:
+                - RewritePath=/api/forex/(?<segment>.*), /$\{segment}
+            - id: currency-conversion-service
+              uri: lb://currency-conversion-service
+              predicates:
+                - Path=/api/convert/**
+              filters:
+                - RewritePath=/api/convert/(?<segment>.*), /$\{segment}
+    eureka:
+      client:
+        service-url:
+          defaultZone: http://eureka-server:8761/eureka/
+      instance:
+        prefer-ip-address: true

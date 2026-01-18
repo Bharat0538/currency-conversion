@@ -1,0 +1,35 @@
+# Maven
+target/
+*.jar
+*.war
+*.ear
+*.rar
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+.DS_Store
+
+# Build
+.gradle
+.m2
+node_modules/
+
+# Logs
+*.log
+logs/
+
+# Spring Boot
+application-dev.properties
+application-prod.properties
+
+# Docker
+.docker/
+
+# OS
+.DS_Store
+Thumbs.db
+

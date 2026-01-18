@@ -1,0 +1,115 @@
+---
+# Fixed: Network Policy (allow internal communication, block external)
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: currency-conversion-network-policy
+  namespace: currency-conversion
+spec:
+  podSelector: {}
+  policyTypes:
+  - Ingress
+  ingress:
+  - from:
+    - podSelector: {}   # Allow all pods in this namespace to communicate
+
+---
+# Optional: Resource Quota (limit total resources in namespace)
+apiVersion: v1
+kind: ResourceQuota
+metadata:
+  name: currency-conversion-quota
+  namespace: currency-conversion
+spec:
+  hard:
+    requests.cpu: "4"
+    requests.memory: "4Gi"
+    limits.cpu: "8"
+    limits.memory: "8Gi"
+    pods: "20"
+
+---
+# Optional: Pod Disruption Budget (prevent simultaneous pod disruptions)
+apiVersion: policy/v1
+kind: PodDisruptionBudget
+metadata:
+  name: eureka-server-pdb
+  namespace: currency-conversion
+spec:
+  minAvailable: 1
+  selector:
+    matchLabels:
+      app: eureka-server
+
+---
+apiVersion: policy/v1
+kind: PodDisruptionBudget
+metadata:
+  name: forex-service-pdb
+  namespace: currency-conversion
+spec:
+  minAvailable: 1
+  selector:
+    matchLabels:
+      app: forex-service
+
+---
+apiVersion: policy/v1
+kind: PodDisruptionBudget
+metadata:
+  name: currency-conversion-service-pdb
+  namespace: currency-conversion
+spec:
+  minAvailable: 1
+  selector:
+    matchLabels:
+      app: currency-conversion-service
+
+---
+apiVersion: policy/v1
+kind: PodDisruptionBudget
+metadata:
+  name: api-gateway-pdb
+  namespace: currency-conversion
+spec:
+  minAvailable: 1
+  selector:
+    matchLabels:
+      app: api-gateway
+
+---
+# Optional: RBAC ServiceAccount (for security)
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: currency-conversion-sa
+  namespace: currency-conversion
+
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  name: currency-conversion-role
+  namespace: currency-conversion
+rules:
+- apiGroups: [""]
+  resources: ["pods"]
+  verbs: ["get", "list", "watch"]
+- apiGroups: [""]
+  resources: ["services"]
+  verbs: ["get", "list", "watch"]
+
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: currency-conversion-rolebinding
+  namespace: currency-conversion
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: Role
+  name: currency-conversion-role
+subjects:
+- kind: ServiceAccount
+  name: currency-conversion-sa
+  namespace: currency-conversion

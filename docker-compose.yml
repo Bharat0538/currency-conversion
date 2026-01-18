@@ -1,0 +1,73 @@
+services:
+  eureka-server:
+    build:
+      context: ./eureka-server
+      dockerfile: Dockerfile
+    image: currency-conversion-eureka-server:1.0
+    container_name: eureka-server
+    ports:
+      - "8761:8761"
+    environment:
+      - SPRING_PROFILES_ACTIVE=docker
+      - JAVA_OPTS=-Xmx512m -Xms256m
+    networks:
+      - currency-network
+
+  forex-service:
+    build:
+      context: ./forex-service
+      dockerfile: Dockerfile
+    image: currency-conversion-forex-service:1.0
+    container_name: forex-service
+    ports:
+      - "8000:8000"
+    environment:
+      - EUREKA_CLIENT_SERVICEURL_DEFAULTZONE=http://eureka-server:8761/eureka/
+      - SPRING_PROFILES_ACTIVE=docker
+      - JAVA_OPTS=-Xmx512m -Xms256m
+    networks:
+      - currency-network
+    depends_on:
+      - eureka-server
+
+  currency-conversion-service:
+    build:
+      context: ./currency-conversion-service
+      dockerfile: Dockerfile
+    image: currency-conversion-currency-conversion-service:1.0
+    container_name: currency-conversion-service
+    ports:
+      - "8100:8100"
+    environment:
+      - EUREKA_CLIENT_SERVICEURL_DEFAULTZONE=http://eureka-server:8761/eureka/
+      - SPRING_PROFILES_ACTIVE=docker
+      - JAVA_OPTS=-Xmx512m -Xms256m
+    networks:
+      - currency-network
+    depends_on:
+      - eureka-server
+      - forex-service
+
+  api-gateway:
+    build:
+      context: ./api-gateway
+      dockerfile: Dockerfile
+    image: currency-conversion-api-gateway:1.0
+    container_name: api-gateway
+    ports:
+      - "8765:8765"
+    environment:
+      - EUREKA_CLIENT_SERVICEURL_DEFAULTZONE=http://eureka-server:8761/eureka/
+      - SPRING_PROFILES_ACTIVE=docker
+      - JAVA_OPTS=-Xmx512m -Xms256m
+    networks:
+      - currency-network
+    depends_on:
+      - eureka-server
+      - forex-service
+      - currency-conversion-service
+
+networks:
+  currency-network:
+    driver: bridge
+

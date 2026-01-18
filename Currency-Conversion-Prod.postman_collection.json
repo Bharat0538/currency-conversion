@@ -1,0 +1,91 @@
+{
+	"info": {
+		"_postman_id": "e1b2c3d4-5678-9012-3456-7890abcdef12",
+		"name": "Currency Conversion (AWS EKS Prod)",
+		"description": "Production API collection for Currency Conversion Microservices on AWS EKS",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+	},
+	"item": [
+		{
+			"name": "Get Exchange Rate (Forex)",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "http://ab621b492b018499080cec8f90a8080f-961854794.ap-south-1.elb.amazonaws.com:8765/api/forex/exchange-rate/from/USD/to/INR",
+					"protocol": "http",
+					"host": [
+						"ab621b492b018499080cec8f90a8080f-961854794",
+						"ap-south-1",
+						"elb",
+						"amazonaws",
+						"com"
+					],
+					"port": "8765",
+					"path": [
+						"api",
+						"forex",
+						"exchange-rate",
+						"from",
+						"USD",
+						"to",
+						"INR"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Convert Currency",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "http://ab621b492b018499080cec8f90a8080f-961854794.ap-south-1.elb.amazonaws.com:8765/api/convert/convert/from/USD/to/INR/amount/100",
+					"protocol": "http",
+					"host": [
+						"ab621b492b018499080cec8f90a8080f-961854794",
+						"ap-south-1",
+						"elb",
+						"amazonaws",
+						"com"
+					],
+					"port": "8765",
+					"path": [
+						"api",
+						"convert",
+						"convert",
+						"from",
+						"USD",
+						"to",
+						"INR",
+						"amount",
+						"100"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Eureka Dashboard",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "http://acff175f9390d4a208da9df1406aa152-1955257221.ap-south-1.elb.amazonaws.com:8761",
+					"protocol": "http",
+					"host": [
+						"acff175f9390d4a208da9df1406aa152-1955257221",
+						"ap-south-1",
+						"elb",
+						"amazonaws",
+						"com"
+					],
+					"port": "8761"
+				},
+				"description": "Open this URL in a browser to view the Eureka Dashboard"
+			},
+			"response": []
+		}
+	]
+}

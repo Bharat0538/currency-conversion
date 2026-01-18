@@ -1,0 +1,41 @@
+server:
+  port: 8765
+
+spring:
+  application:
+    name: api-gateway
+  cloud:
+    gateway:
+      globalcors:
+        cors-configurations:
+          '[/**]':
+            allowedOrigins: "http://localhost:3000"
+            allowedMethods:
+              - GET
+              - POST
+              - PUT
+              - DELETE
+              - OPTIONS
+            allowedHeaders: "*"
+            allowCredentials: true
+      routes:
+        - id: forex-service
+          uri: lb://forex-service
+          predicates:
+            - Path=/api/forex/**
+          filters:
+            - RewritePath=/api/forex/(?<segment>.*), /$\{segment}
+        - id: currency-conversion-service
+          uri: lb://currency-conversion-service
+          predicates:
+            - Path=/api/convert/**
+          filters:
+            - RewritePath=/api/convert/(?<segment>.*), /$\{segment}
+
+eureka:
+  client:
+    service-url:
+      defaultZone: http://eureka-server:8761/eureka/
+  instance:
+    prefer-ip-address: true
+
